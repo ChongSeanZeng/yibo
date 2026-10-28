@@ -1,0 +1,37 @@
+{
+  "name": "ybgmbh-website",
+  "type": "module",
+  "private": true,
+  "packageManager": "bun@1.4.4",
+  "scripts": {
+    "dev": "bun node_modules/astro/astro.js dev",
+    "build": "bun node_modules/astro/astro.js build",
+    "check": "bun node_modules/astro/astro.js check",
+    "typecheck": "bun node_modules/typescript/bin/tsc --noEmit",
+    "preview": "bun node_modules/astro/astro.js preview",
+    "astro": "bun node_modules/astro/astro.js",
+    "sanity:upload-photos": "bun scripts/upload-product-photos.mjs",
+    "sanity:upload-home-hero-video": "bun scripts/upload-home-hero-video.mjs",
+    "sanity:manage": "bun node_modules/sanity/bin/sanity manage"
+  },
+  "dependencies": {
+    "@astrojs/react": "~4.4.2",
+    "@sanity/astro": "^3.6.0",
+    "@sanity/client": "^7.23.0",
+    "astro": "~5.17.0",
+    "dotenv": "^16.6.1",
+    "react": "^19.2.2",
+    "react-compiler-runtime": "^1.0.0",
+    "react-dom": "^19.2.2",
+    "react-is": "^19.2.2",
+    "sanity": "6.17.0",
+    "styled-components": "^6.1.19"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/node": "^26.6.5",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.2",
+    "typescript": "^5.9.3"
+  }
+}

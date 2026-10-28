@@ -1,0 +1,54 @@
+---
+import type { Locale } from '../lib/content';
+
+interface Props {
+  locale: Locale;
+}
+
+const german = Astro.props.locale === 'de';
+---
+
+<section class="page-hero content-width">
+  <p class="eyebrow"><span class="eyebrow-line"></span> {german ? 'Rechtliches' : 'Legal information'}</p>
+  <div class="page-hero-grid">
+    <h1>{german ? 'Impressum.' : 'Imprint.'}</h1>
+    <div class="page-hero-aside">
+      <p>{german ? 'Angaben zum Betreiber dieser Website.' : 'Information about the operator of this website.'}</p>
+      <span class="page-index">YUAN BO GmbH · {german ? 'Deutschland' : 'Germany'}</span>
+    </div>
+  </div>
+  <div class="page-hero-rule"></div>
+</section>
+
+<article class="content-width legal-content">
+  <aside class="legal-review-note">
+    <strong>{german ? 'Vor Veröffentlichung vervollständigen' : 'Complete before launch'}</strong>
+    <p>{german
+      ? 'Bitte ergänzen und prüfen Sie die vertretungsberechtigte Person, Registergericht und Handelsregisternummer, die offizielle E-Mail-Adresse sowie die für den Inhalt verantwortliche Person.'
+      : 'Add and verify the authorized representative, commercial register court and registration number, official email address, and the person responsible for editorial content before launch.'}</p>
+  </aside>
+  <section>
+    <h2>{german ? 'Anbieter' : 'Website operator'}</h2>
+    <p>YUAN BO GmbH<br />Felderstraße 91<br />51371 Leverkusen<br />Germany</p>
+  </section>
+  <section>
+    <h2>{german ? 'Vertretungsberechtigt' : 'Authorized representative'}</h2>
+    <p>[{german ? 'Vor der Veröffentlichung ergänzen' : 'Complete before launch'}]</p>
+  </section>
+  <section>
+    <h2>{german ? 'Registereintrag' : 'Commercial register'}</h2>
+    <p>[{german ? 'Registergericht und HRB-Nummer ergänzen, falls zutreffend' : 'Add registration court and number, if applicable'}]</p>
+  </section>
+  <section>
+    <h2>{german ? 'Kontakt' : 'Contact'}</h2>
+    <p>{german ? 'Telefon' : 'Phone'}: <a href="tel:+4917661377920">+49 176 6137 7920</a><br />[{german ? 'Offizielle E-Mail-Adresse ergänzen' : 'Add official email address'}]</p>
+  </section>
+  <section>
+    <h2>{german ? 'Umsatzsteuer' : 'VAT identification'}</h2>
+    <p>[{german ? 'Umsatzsteuer-Identifikationsnummer ergänzen, falls erteilt' : 'Add the VAT identification number, if issued'}]</p>
+  </section>
+  <section>
+    <h2>{german ? 'Verantwortlich für den Inhalt' : 'Responsible for editorial content'}</h2>
+    <p>[{german ? 'Name und Anschrift ergänzen' : 'Add name and address'}]</p>
+  </section>
+</article>

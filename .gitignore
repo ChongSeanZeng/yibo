@@ -1,0 +1,29 @@
+# build output
+dist/
+# generated types
+.astro/
+
+# Local credentials
+.env
+.env.*
+!.env.example
+
+# Locally downloaded source collection (not used by the deployed site)
+ybgmbh_images_webp/
+
+# dependencies
+node_modules/
+
+# logs
+yarn-debug.log*
+yarn-error.log*
+
+# environment variables
+.env
+.env.production
+
+# macOS-specific files
+.DS_Store
+
+# jetbrains setting folder
+.idea/

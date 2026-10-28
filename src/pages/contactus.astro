@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../components/BaseLayout.astro';
+import ContactPage from '../components/ContactPage.astro';
+---
+
+<BaseLayout
+  locale="en"
+  active="contact"
+  title="Contact"
+  description="Contact YUAN BO GmbH in Leverkusen, Germany, about our products or a potential business partnership."
+>
+  <section class="page-hero content-width">
+    <p class="eyebrow"><span class="eyebrow-line"></span> Let’s connect</p>
+    <div class="page-hero-grid">
+      <h1>Every good partnership<br /><span>starts somewhere.</span></h1>
+      <div class="page-hero-aside">
+        <p>Tell us what you are looking for. We will be glad to hear from you.</p>
+        <span class="page-index">YUAN BO GmbH · Germany</span>
+      </div>
+    </div>
+    <div class="page-hero-rule"></div>
+  </section>
+  <ContactPage locale="en" />
+</BaseLayout>

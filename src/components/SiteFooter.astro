@@ -1,0 +1,48 @@
+---
+import type { Locale } from '../lib/content';
+import { copy, getRoute } from '../data/site';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const text = copy[locale];
+---
+
+<footer class="site-footer">
+  <div class="footer-main">
+    <div class="footer-brand">
+      <a class="brand brand-light" href={getRoute(locale, 'home')} aria-label="YUAN BO GmbH home">
+        <img class="brand-logo" src="/images/Gemini_Generated_Image_39mb9o39mb9o39mb.png" alt="" width="208" height="244" />
+      </a>
+      <p>{text.footer.strapline}</p>
+    </div>
+    <div class="footer-column">
+      <h2>{text.footer.explore}</h2>
+      <a href={getRoute(locale, 'products')}>{text.nav.products}</a>
+      <a href={getRoute(locale, 'about')}>{text.nav.about}</a>
+      <a href={getRoute(locale, 'contact')}>{text.nav.contact}</a>
+    </div>
+    <div class="footer-column">
+      <h2>{text.footer.contact}</h2>
+      <a href="tel:+4917661377920">+49 176 6137 7920</a>
+      <p>Felderstraße 91<br />51371 Leverkusen<br />Germany</p>
+    </div>
+    <div class="footer-column">
+      <h2>{text.footer.legal}</h2>
+      <a href={getRoute(locale, 'privacy')}>{text.footer.privacy}</a>
+      <a href={getRoute(locale, 'protection')}>{text.footer.protection}</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-analytics-note">
+      {locale === 'de'
+        ? 'Diese Website nutzt Cloudflare Web Analytics für anonyme, cookiefreie Reichweiten- und Leistungsmessung. Es werden keine personenbezogenen Daten erhoben.'
+        : 'This site uses Cloudflare Web Analytics for anonymous, cookieless traffic and performance measurement. No personal data is collected.'}
+    </p>
+    <span>© {new Date().getFullYear()} YUAN BO GmbH</span>
+    <span>{text.footer.rights}</span>
+    <a href="#top">{locale === 'de' ? 'Nach oben ↑' : 'Back to top ↑'}</a>
+  </div>
+</footer>

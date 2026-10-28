@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../../components/BaseLayout.astro';
+import ProductGallery from '../../components/ProductGallery.astro';
+import { getProductPhotos } from '../../lib/content';
+
+const photos = await getProductPhotos();
+---
+
+<BaseLayout
+  locale="de"
+  active="products"
+  title="Produkte"
+  description="Entdecken Sie das Produktsortiment von YUAN BO GmbH in den Bereichen Sport und Fitness, Outdoor, Jagd und Wohnmobile."
+>
+  <section class="page-hero content-width">
+    <p class="eyebrow"><span class="eyebrow-line"></span> Unser Sortiment</p>
+    <div class="page-hero-grid">
+      <h1>Gute Produkte.<br /><span>Raum zum Entdecken.</span></h1>
+      <div class="page-hero-aside">
+        <p>Ein Einblick in unser Sortiment aus den Bereichen Sport und Fitness, Outdoor, Jagd und Wohnmobile.</p>
+        <span class="page-index">01 — 04</span>
+      </div>
+    </div>
+    <div class="page-hero-rule"></div>
+  </section>
+  <div class="content-width product-page-content">
+    <div class="portfolio-note">
+      <span class="portfolio-note-icon" aria-hidden="true">01</span>
+      <p>Entdecken Sie ausgewählte Einblicke in vier unterschiedliche Produktwelten. Sie suchen etwas Bestimmtes? <a href="/de/contactus">Sprechen Sie uns an.</a></p>
+    </div>
+    <ProductGallery locale="de" photos={photos} />
+  </div>
+</BaseLayout>

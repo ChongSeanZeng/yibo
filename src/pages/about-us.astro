@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../components/BaseLayout.astro';
+import { copy, getRoute } from '../data/site';
+---
+
+<BaseLayout
+  locale="en"
+  active="about"
+  title="About us"
+  description="Learn about YUAN BO GmbH, an international trading company founded in 2021 and based in Leverkusen, Germany."
+>
+  <section class="page-hero content-width">
+    <p class="eyebrow"><span class="eyebrow-line"></span> The company</p>
+    <div class="page-hero-grid">
+      <h1>International in outlook.<br /><span>Personal by nature.</span></h1>
+      <div class="page-hero-aside">
+        <p>YUAN BO GmbH is a trading company built around quality products and a deep understanding of international markets.</p>
+        <span class="page-index">Est. 2021 · Germany</span>
+      </div>
+    </div>
+    <div class="page-hero-rule"></div>
+  </section>
+  <section class="about-story content-width section-space">
+    <div class="about-aside">
+      <p class="eyebrow"><span class="eyebrow-line"></span> Our story</p>
+      <span class="about-year">2021<span>—</span></span>
+      <p>Founded in Cologne<br />Based in Leverkusen</p>
+    </div>
+    <div class="about-copy">
+      <h2>Trade is more than moving products. It's about <span>understanding what people need.</span></h2>
+      <p>Founded in August 2021 in Cologne, YUAN BO GmbH has grown into a dynamic international trading company. Our work brings together product sourcing, market knowledge, and dependable supply chains.</p>
+      <p>We focus on sports and fitness equipment, outdoor products, and hunting equipment. With an international outlook and a practical, personal approach, we build trading solutions around the needs of each market.</p>
+      <a class="button button-primary" href={getRoute('en', 'contact')}>{copy.en.cta} <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+  <section class="values-section">
+    <div class="content-width values-inner">
+      <div>
+        <p class="eyebrow"><span class="eyebrow-line"></span> How we work</p>
+        <h2>Curious by nature.<br /><span>Clear in our purpose.</span></h2>
+      </div>
+      <div class="values-list">
+        <article><span>01</span><div><h3>Market understanding</h3><p>We pay attention to the needs of markets and the people in them.</p></div></article>
+        <article><span>02</span><div><h3>Thoughtful sourcing</h3><p>We connect product ideas with practical, market-driven supply chains.</p></div></article>
+        <article><span>03</span><div><h3>Personal partnership</h3><p>We believe good trading relationships are built on reliability and dialogue.</p></div></article>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

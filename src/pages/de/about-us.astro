@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../../components/BaseLayout.astro';
+import { copy, getRoute } from '../../data/site';
+---
+
+<BaseLayout
+  locale="de"
+  active="about"
+  title="Über uns"
+  description="YUAN BO GmbH ist ein internationales Handelsunternehmen, 2021 gegründet und mit Sitz in Leverkusen."
+>
+  <section class="page-hero content-width">
+    <p class="eyebrow"><span class="eyebrow-line"></span> Das Unternehmen</p>
+    <div class="page-hero-grid">
+      <h1>International im Blick.<br /><span>Persönlich im Kontakt.</span></h1>
+      <div class="page-hero-aside">
+        <p>YUAN BO GmbH ist ein Handelsunternehmen mit Fokus auf Qualitätsprodukte und ein tiefes Verständnis internationaler Märkte.</p>
+        <span class="page-index">Seit 2021 · Deutschland</span>
+      </div>
+    </div>
+    <div class="page-hero-rule"></div>
+  </section>
+  <section class="about-story content-width section-space">
+    <div class="about-aside">
+      <p class="eyebrow"><span class="eyebrow-line"></span> Unsere Geschichte</p>
+      <span class="about-year">2021<span>—</span></span>
+      <p>In Köln gegründet<br />In Leverkusen zu Hause</p>
+    </div>
+    <div class="about-copy">
+      <h2>Handel bedeutet mehr, als Produkte zu bewegen. Es geht darum, <span>Bedürfnisse zu verstehen.</span></h2>
+      <p>YUAN BO GmbH wurde im August 2021 in Köln gegründet und hat sich zu einem dynamischen internationalen Handelsunternehmen entwickelt. Unsere Arbeit verbindet Produktbeschaffung, Marktkenntnis und verlässliche Lieferketten.</p>
+      <p>Unser Fokus liegt auf Sport- und Fitnessgeräten, Outdoor-Produkten und Jagdausrüstung. Mit internationaler Perspektive und einem praxisnahen, persönlichen Ansatz entwickeln wir Handelslösungen, die auf die jeweiligen Märkte zugeschnitten sind.</p>
+      <a class="button button-primary" href={getRoute('de', 'contact')}>{copy.de.cta} <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+  <section class="values-section">
+    <div class="content-width values-inner">
+      <div>
+        <p class="eyebrow"><span class="eyebrow-line"></span> Unsere Arbeitsweise</p>
+        <h2>Von Natur aus neugierig.<br /><span>Klar im Anspruch.</span></h2>
+      </div>
+      <div class="values-list">
+        <article><span>01</span><div><h3>Den Markt verstehen</h3><p>Wir achten auf die Bedürfnisse der Märkte und der Menschen darin.</p></div></article>
+        <article><span>02</span><div><h3>Bewusst beschaffen</h3><p>Wir bringen Produktideen mit praxisnahen, marktorientierten Lieferketten zusammen.</p></div></article>
+        <article><span>03</span><div><h3>Persönliche Partnerschaft</h3><p>Gute Geschäftsbeziehungen beruhen auf Verlässlichkeit und Dialog.</p></div></article>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

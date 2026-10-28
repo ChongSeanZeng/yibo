@@ -1,0 +1,96 @@
+---
+import type { Locale } from '../lib/content';
+import { getPhotoAlt, type ProductPhoto } from '../lib/content';
+import { copy } from '../data/site';
+
+interface Props {
+  locale: Locale;
+  photos: ProductPhoto[];
+}
+
+const { locale, photos } = Astro.props;
+const categories = copy[locale].categories.map((category) => ({
+  ...category,
+  photos: photos.filter((photo) => photo.category?.slug === category.slug),
+}));
+---
+
+<section class="gallery-section" aria-label={locale === 'de' ? 'Produktfotogalerie' : 'Product photo gallery'}>
+  <nav class="gallery-category-nav" aria-label={locale === 'de' ? 'Produktkategorien' : 'Product categories'}>
+    {categories.map((category) => (
+      <a href={`#${category.slug}`}>
+        <span>{category.number}</span>
+        {category.title}
+        <span class="category-nav-count">{String(category.photos.length).padStart(2, '0')}</span>
+      </a>
+    ))}
+  </nav>
+  {categories.map((category) => (
+    <section class="gallery-category" id={category.slug} aria-labelledby={`${category.slug}-heading`}>
+      <div class="gallery-category-heading">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-line"></span> {locale === 'de' ? 'Kategorie' : 'Category'} {category.number}</p>
+          <h2 id={`${category.slug}-heading`}>{category.title}</h2>
+          <p class="gallery-category-description">{category.description}</p>
+        </div>
+        <span class="gallery-category-count">
+          {String(category.photos.length).padStart(2, '0')}
+          <small>{locale === 'de' ? 'Bilder' : 'Photos'}</small>
+        </span>
+      </div>
+      {category.photos.length > 0 ? (
+        <div class="photo-grid">
+          {category.photos.map((photo, index) => (
+            <button
+              class:list={['photo-card', { 'is-featured': index === 0 }]}
+              type="button"
+              data-photo-src={photo.fullImageUrl}
+              data-photo-alt={getPhotoAlt(photo, locale, index)}
+              aria-label={`${locale === 'de' ? 'Bild vergrößern' : 'Enlarge image'}: ${getPhotoAlt(photo, locale, index)}`}
+            >
+              <img
+                src={photo.imageUrl}
+                alt={getPhotoAlt(photo, locale, index)}
+                width={photo.width ?? 720}
+                height={photo.height ?? 720}
+                loading={index === 0 && category.number === '01' ? 'eager' : 'lazy'}
+                decoding="async"
+              />
+              <span class="photo-zoom" aria-hidden="true">↗</span>
+            </button>
+          ))}
+        </div>
+      ) : (
+        <div class="empty-gallery">
+          <p>{locale === 'de' ? 'Bilder werden in Kürze hinzugefügt.' : 'Product images will be added soon.'}</p>
+        </div>
+      )}
+    </section>
+  ))}
+</section>
+
+<dialog class="photo-dialog" aria-label={locale === 'de' ? 'Produktbild' : 'Product image'}>
+  <button class="dialog-close" type="button" aria-label={locale === 'de' ? 'Schließen' : 'Close'}>×</button>
+  <img alt="" />
+</dialog>
+
+<script>
+  const photoDialog = document.querySelector<HTMLDialogElement>('.photo-dialog');
+  const dialogImage = photoDialog?.querySelector<HTMLImageElement>('img');
+  const closeButton = photoDialog?.querySelector<HTMLButtonElement>('.dialog-close');
+
+  document.querySelectorAll<HTMLButtonElement>('.photo-card').forEach((card) => {
+    card.addEventListener('click', () => {
+      if (!photoDialog || !dialogImage) return;
+      dialogImage.src = card.dataset.photoSrc ?? '';
+      dialogImage.alt = card.dataset.photoAlt ?? '';
+      photoDialog.showModal();
+    });
+  });
+
+  closeButton?.addEventListener('click', () => photoDialog?.close());
+  photoDialog?.addEventListener('click', (event) => {
+    if (event.target === photoDialog) photoDialog.close();
+  });
+
+</script>

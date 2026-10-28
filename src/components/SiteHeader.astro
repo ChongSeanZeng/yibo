@@ -1,0 +1,47 @@
+---
+import type { Locale } from '../lib/content';
+import { copy, getRoute } from '../data/site';
+
+interface Props {
+  locale: Locale;
+  active: 'home' | 'products' | 'about' | 'contact';
+}
+
+const { locale, active } = Astro.props;
+const text = copy[locale];
+const alternateLocale = locale === 'en' ? 'de' : 'en';
+const languagePath = getRoute(alternateLocale, active);
+---
+
+<header class="site-header">
+  <a class="brand" href={getRoute(locale, 'home')} aria-label="YUAN BO GmbH home">
+    <img class="brand-logo" src="/images/Gemini_Generated_Image_39mb9o39mb9o39mb.png" alt="YUAN BO — Global Solutions for Sports, Auto and Industry" width="208" height="244" />
+  </a>
+  <button class="menu-toggle" type="button" aria-label={locale === 'de' ? 'Menü öffnen' : 'Open menu'} aria-expanded="false">
+    <span></span><span></span>
+  </button>
+  <nav class="primary-nav" aria-label={locale === 'de' ? 'Hauptnavigation' : 'Main navigation'}>
+    {(['home', 'products', 'about', 'contact'] as const).map((key) => (
+      <a href={getRoute(locale, key)} aria-current={active === key ? 'page' : undefined}>{text.nav[key]}</a>
+    ))}
+  </nav>
+  <div class="header-actions">
+    <a class="language-switch" href={languagePath} lang={alternateLocale} aria-label={locale === 'de' ? 'Switch to English' : 'Auf Deutsch wechseln'}>
+      <span class={locale === 'en' ? 'language-current' : undefined}>EN</span>
+      <span class="language-divider">/</span>
+      <span class={locale === 'de' ? 'language-current' : undefined}>DE</span>
+    </a>
+    <a class="header-cta" href={getRoute(locale, 'contact')}>{text.contactShort}<span aria-hidden="true"> ↗</span></a>
+  </div>
+</header>
+
+<script>
+  const menuButton = document.querySelector<HTMLButtonElement>('.menu-toggle');
+  const navigation = document.querySelector<HTMLElement>('.primary-nav');
+
+  menuButton?.addEventListener('click', () => {
+    const isExpanded = menuButton.getAttribute('aria-expanded') === 'true';
+    menuButton.setAttribute('aria-expanded', String(!isExpanded));
+    navigation?.classList.toggle('is-open', !isExpanded);
+  });
+</script>

@@ -1,0 +1,141 @@
+---
+import type { Locale } from '../lib/content';
+import { getRoute } from '../data/site';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const german = locale === 'de';
+const accessKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY;
+---
+
+<div class="content-width contact-layout">
+  <section class="contact-details">
+    <p class="eyebrow"><span class="eyebrow-line"></span> {german ? 'Kontakt aufnehmen' : 'Get in touch'}</p>
+    <h2>{german ? 'Lassen Sie uns über Ihre nächste Idee sprechen.' : 'Let’s talk about what you have in mind.'}</h2>
+    <p class="contact-intro">{german ? 'Sie haben eine Frage zu unserem Unternehmen oder möchten über eine Zusammenarbeit sprechen? Wir freuen uns auf Ihre Nachricht.' : 'Have a question about our company or want to talk about working together? We would love to hear from you.'}</p>
+    <div class="contact-method">
+      <span class="contact-method-label">{german ? 'Telefon' : 'Call us'}</span>
+      <a href="tel:+4917661377920">+49 176 6137 7920 <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="contact-method">
+      <span class="contact-method-label">{german ? 'Unser Standort' : 'Find us'}</span>
+      <address>Felderstraße 91<br />51371 Leverkusen<br />Germany</address>
+    </div>
+  </section>
+
+  <form class="contact-form" data-access-key={accessKey ? 'configured' : 'missing'}>
+    <input type="hidden" name="access_key" value={accessKey ?? ''} />
+    <input type="hidden" name="subject" value={german ? 'Anfrage über ybgmbh.com' : 'Website enquiry from ybgmbh.com'} />
+    <input type="checkbox" name="botcheck" class="form-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" />
+    <div class="form-row">
+      <label>
+        <span>{german ? 'Ihr Name' : 'Your name'} <b>*</b></span>
+        <input type="text" name="name" autocomplete="name" required placeholder={german ? 'Vor- und Nachname' : 'First and last name'} />
+      </label>
+      <label>
+        <span>{german ? 'E-Mail-Adresse' : 'Email address'} <b>*</b></span>
+        <input type="email" name="email" autocomplete="email" required placeholder="name@company.com" />
+      </label>
+    </div>
+    <div class="form-row">
+      <label>
+        <span>{german ? 'Unternehmen' : 'Company'} <small>{german ? 'Optional' : 'Optional'}</small></span>
+        <input type="text" name="company" autocomplete="organization" placeholder={german ? 'Ihr Unternehmen' : 'Your company'} />
+      </label>
+      <label>
+        <span>{german ? 'Telefonnummer' : 'Phone number'} <small>{german ? 'Optional' : 'Optional'}</small></span>
+        <input type="tel" name="phone" autocomplete="tel" placeholder="+49" />
+      </label>
+    </div>
+    <label>
+      <span>{german ? 'Worum geht es?' : 'How can we help?'} <b>*</b></span>
+      <textarea name="message" rows="5" required placeholder={german ? 'Erzählen Sie uns ein wenig über Ihre Anfrage …' : 'Tell us a little about your enquiry …'}></textarea>
+    </label>
+    <label class="consent-row">
+      <input type="checkbox" name="consent" value="accepted" required />
+      <span>
+        {german ? 'Ich stimme zu, dass meine Angaben zur Beantwortung meiner Anfrage verwendet werden. Weitere Informationen finden Sie in der ' : 'I agree that my details may be used to respond to my enquiry. See our '}
+        <a href={getRoute(locale, 'privacy')}>{german ? 'Datenschutzerklärung' : 'privacy notice'}</a>.
+      </span>
+    </label>
+    {!accessKey && (
+      <p class="form-setup-note">
+        {german ? 'Das Kontaktformular wird nach der Einrichtung des Web3Forms-Schlüssels aktiviert.' : 'The contact form will be enabled once its Web3Forms access key is configured.'}
+      </p>
+    )}
+    <div class="form-submit-row">
+      <button class="button button-primary" type="submit" disabled={!accessKey}>
+        {german ? 'Nachricht senden' : 'Send message'} <span aria-hidden="true">↗</span>
+      </button>
+      <p class="form-status" aria-live="polite" role="status"></p>
+    </div>
+  </form>
+</div>
+
+<section class="contact-map content-width" aria-labelledby="contact-map-title">
+  <div class="contact-map-heading">
+    <div>
+      <p class="eyebrow"><span class="eyebrow-line"></span>{german ? 'Unser Standort' : 'Our location'}</p>
+      <h2 id="contact-map-title">{german ? 'Besuchen Sie uns in Leverkusen.' : 'Find us in Leverkusen.'}</h2>
+    </div>
+    <a
+      class="text-link"
+      href="https://www.google.com/maps/search/?api=1&query=Felderstra%C3%9Fe%2091%2C%2051371%20Leverkusen%2C%20Germany"
+      target="_blank"
+      rel="noreferrer"
+    >
+      {german ? 'In Google Maps öffnen' : 'Open in Google Maps'} <span aria-hidden="true">↗</span>
+    </a>
+  </div>
+  <iframe
+    class="contact-map-frame"
+    title={german ? 'Google Maps: Felderstraße 91, Leverkusen' : 'Google Maps: Felderstrasse 91, Leverkusen'}
+    src="https://www.google.com/maps?q=Felderstra%C3%9Fe%2091%2C%2051371%20Leverkusen%2C%20Germany&output=embed"
+    loading="lazy"
+    referrerpolicy="strict-origin-when-cross-origin"
+    allowfullscreen
+  ></iframe>
+</section>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('.contact-form');
+  const status = form?.querySelector<HTMLElement>('.form-status');
+  const submit = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
+
+  form?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (!status || !submit) return;
+
+    status.textContent = form.dataset.accessKey === 'configured'
+      ? 'Sending…'
+      : 'The contact form is not configured yet.';
+    submit.disabled = true;
+
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        body: new FormData(form),
+      });
+      const result: { success?: boolean; message?: string } = await response.json();
+
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || `Web3Forms request failed (${response.status}).`);
+      }
+
+      status.textContent = document.documentElement.lang === 'de'
+        ? 'Vielen Dank. Ihre Nachricht wurde gesendet.'
+        : 'Thank you. Your message has been sent.';
+      form.reset();
+    } catch (error) {
+      console.error('Contact form submission failed.', error);
+      status.textContent = document.documentElement.lang === 'de'
+        ? 'Nachricht konnte nicht gesendet werden. Bitte versuchen Sie es später erneut oder rufen Sie uns an.'
+        : 'We could not send your message. Please try again later or call us.';
+    } finally {
+      submit.disabled = form.dataset.accessKey !== 'configured';
+    }
+  });
+</script>

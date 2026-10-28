@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../components/BaseLayout.astro';
+import ProductGallery from '../components/ProductGallery.astro';
+import { getProductPhotos } from '../lib/content';
+
+const photos = await getProductPhotos();
+---
+
+<BaseLayout
+  locale="en"
+  active="products"
+  title="Products"
+  description="Explore the YUAN BO GmbH product portfolio across sports and fitness, outdoor, hunting and caravans."
+>
+  <section class="page-hero content-width">
+    <p class="eyebrow"><span class="eyebrow-line"></span> The portfolio</p>
+    <div class="page-hero-grid">
+      <h1>Good products.<br /><span>Room to explore.</span></h1>
+      <div class="page-hero-aside">
+        <p>A selection from our product portfolio across sports and fitness, outdoor, hunting, and caravans.</p>
+        <span class="page-index">01 — 04</span>
+      </div>
+    </div>
+    <div class="page-hero-rule"></div>
+  </section>
+  <div class="content-width product-page-content">
+    <div class="portfolio-note">
+      <span class="portfolio-note-icon" aria-hidden="true">01</span>
+      <p>Explore a curated view of our work across four distinct worlds. Looking for something specific? <a href="/contactus">Let's talk.</a></p>
+    </div>
+    <ProductGallery locale="en" photos={photos} />
+  </div>
+</BaseLayout>

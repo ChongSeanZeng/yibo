@@ -1,0 +1,115 @@
+---
+import type { Locale } from '../lib/content';
+import { getRoute } from '../data/site';
+
+interface Props {
+  locale: Locale;
+  kind: 'privacy' | 'protection';
+}
+
+const { locale, kind } = Astro.props;
+const german = locale === 'de';
+const rightsPage = kind === 'protection';
+---
+
+<section class="page-hero content-width">
+  <p class="eyebrow"><span class="eyebrow-line"></span> {german ? 'Rechtliches' : 'Legal information'}</p>
+  <div class="page-hero-grid">
+    <h1>{rightsPage ? (german ? 'Ihre Datenschutzrechte.' : 'Your data protection rights.') : (german ? 'Datenschutz.' : 'Privacy notice.')}</h1>
+    <div class="page-hero-aside">
+      <p>{german ? 'Informationen zur Verarbeitung personenbezogener Daten auf dieser Website.' : 'Information about how personal data is handled on this website.'}</p>
+      <span class="page-index">YUAN BO GmbH · {german ? 'Deutschland' : 'Germany'}</span>
+    </div>
+  </div>
+  <div class="page-hero-rule"></div>
+</section>
+
+<article class="content-width legal-content">
+  {!rightsPage ? (
+    <>
+      <p class="legal-updated">{german ? 'Stand: Oktober 2026' : 'Last updated: October 2026'}</p>
+      <section>
+        <h2>{german ? 'Verantwortliche Stelle' : 'Who is responsible?'}</h2>
+        <p>YUAN BO GmbH<br />Felderstraße 91<br />51371 Leverkusen, Germany</p>
+        <p>{german ? 'Telefon' : 'Phone'}: <a href="tel:+4917661377920">+49 176 6137 7920</a></p>
+      </section>
+      <section>
+        <h2>{german ? 'Kontakt über das Formular' : 'Contact form enquiries'}</h2>
+        <p>{german
+          ? 'Wenn Sie unser Kontaktformular nutzen, verarbeiten wir die von Ihnen eingegebenen Angaben (Name, E-Mail-Adresse sowie freiwillig Unternehmen, Telefonnummer und Nachricht), um Ihre Anfrage zu beantworten. Das Formular wird über Web3Forms übermittelt. Bitte geben Sie nur Informationen an, die zur Bearbeitung Ihrer Anfrage erforderlich sind.'
+          : 'When you use our contact form, we process the information you provide (name, email address and, optionally, company, phone number and message) to respond to your enquiry. The form is submitted through Web3Forms. Please include only information needed to handle your request.'}</p>
+        <p>{german
+          ? 'Die Verarbeitung erfolgt zur Bearbeitung Ihrer Anfrage. Web3Forms kann als Dienstleister die Übermittlung verarbeiten; beachten Sie die Datenschutzhinweise des Anbieters. Die Angaben werden gelöscht, sobald sie für die Anfrage nicht mehr benötigt werden und keine gesetzlichen Aufbewahrungspflichten entgegenstehen.'
+          : 'We use this information to handle your enquiry. Web3Forms may process the submission as a service provider; please also refer to the provider’s privacy information. We retain enquiries only as long as needed to respond, unless legal retention duties apply.'}</p>
+        <p><a href="https://web3forms.com/privacy" target="_blank" rel="noreferrer">Web3Forms privacy information ↗</a></p>
+      </section>
+      <section>
+        <h2>{german ? 'Technische Zugriffsdaten' : 'Technical access information'}</h2>
+        <p>{german
+          ? 'Beim Aufruf der Website können technisch erforderliche Verbindungs- und Serverdaten verarbeitet werden, damit die Seiten sicher und zuverlässig ausgeliefert werden. Die Website wird über Cloudflare Pages bereitgestellt. Es werden keine Analyse- oder Marketing-Cookies durch diese Website eingerichtet.'
+          : 'When you visit this website, technical connection and server information may be processed to deliver the pages securely and reliably. The site is hosted on Cloudflare Pages. This website does not set analytics or marketing cookies.'}</p>
+      </section>
+      <section>
+        <h2>{german ? 'Google Maps auf der Kontaktseite' : 'Google Maps on the contact page'}</h2>
+        <p>{german
+          ? 'Auf unserer Kontaktseite binden wir eine Karte von Google Maps ein, damit Sie unseren Standort leichter finden. Beim Laden der Karte wird eine Verbindung zu Google hergestellt. Dabei können insbesondere Ihre IP-Adresse, Geräte- und Browserinformationen sowie die aufgerufene Seite an Google übermittelt werden. Google kann Daten auch in Drittländern verarbeiten.'
+          : 'Our contact page embeds a Google Maps map to help you find our location. When the map loads, your browser connects to Google. Information such as your IP address, device and browser details, and the page you visit may be sent to Google. Google may also process data in countries outside the EEA.'}</p>
+        <p>{german
+          ? 'Anbieter ist Google Ireland Limited. Weitere Informationen zur Datenverarbeitung finden Sie in den Datenschutzhinweisen von Google.'
+          : 'The provider is Google Ireland Limited. For more information about its data practices, see Google’s privacy policy.'}</p>
+        <a href="https://policies.google.com/privacy" target="_blank" rel="noreferrer">Google privacy information ↗</a>
+      </section>
+      <section>
+        <h2>{german ? 'Ihre Rechte' : 'Your rights'}</h2>
+        <p>{german
+          ? 'Sie können im Rahmen der gesetzlichen Voraussetzungen Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit verlangen sowie einer Verarbeitung widersprechen. Außerdem können Sie sich bei einer Datenschutzaufsichtsbehörde beschweren.'
+          : 'Subject to applicable law, you may request access, correction, erasure, restriction and portability of your data, or object to processing. You may also lodge a complaint with a data protection supervisory authority.'}</p>
+        <a class="text-link" href={getRoute(locale, 'protection')}>{german ? 'Mehr zu Ihren Rechten' : 'More about your rights'} <span aria-hidden="true">→</span></a>
+      </section>
+      <section>
+        <h2>{german ? 'Fragen zum Datenschutz?' : 'Questions about privacy?'}</h2>
+        <p>{german
+          ? 'Bei Fragen zur Verarbeitung Ihrer Angaben wenden Sie sich bitte über unser Kontaktformular oder telefonisch an uns.'
+          : 'For questions about how your information is handled, contact us by phone or through our contact form.'}</p>
+        <a class="text-link" href={getRoute(locale, 'contact')}>{german ? 'Kontakt aufnehmen' : 'Contact us'} <span aria-hidden="true">→</span></a>
+      </section>
+      <aside class="legal-review-note">
+        <strong>{german ? 'Vor der Veröffentlichung prüfen' : 'Review before launch'}</strong>
+        <p>{german
+          ? 'Bitte vervollständigen und rechtlich prüfen lassen, insbesondere die Kontaktdaten der verantwortlichen Stelle, Aufbewahrungsfristen und die Vereinbarungen mit Web3Forms.'
+          : 'Please complete and have this notice reviewed before launch, especially the controller contact details, retention periods and the Web3Forms processor arrangements.'}</p>
+      </aside>
+    </>
+  ) : (
+    <>
+      <p class="legal-updated">{german ? 'Ihre Rechte nach der DSGVO' : 'Your rights under the GDPR'}</p>
+      <section>
+        <h2>{german ? 'Sie können Folgendes verlangen' : 'You may request'}</h2>
+        <ul>
+          <li>{german ? 'Auskunft über Ihre bei uns gespeicherten personenbezogenen Daten.' : 'Access to the personal data we hold about you.'}</li>
+          <li>{german ? 'Berichtigung unrichtiger oder Vervollständigung unvollständiger Daten.' : 'Correction of inaccurate or incomplete information.'}</li>
+          <li>{german ? 'Löschung Ihrer Daten, soweit keine gesetzlichen Pflichten entgegenstehen.' : 'Erasure of your data where no legal retention duty applies.'}</li>
+          <li>{german ? 'Einschränkung der Verarbeitung oder Übertragbarkeit Ihrer Daten.' : 'Restriction of processing or portability of your data.'}</li>
+          <li>{german ? 'Widerspruch gegen eine Verarbeitung, die auf berechtigten Interessen beruht.' : 'Objection to processing based on legitimate interests.'}</li>
+        </ul>
+      </section>
+      <section>
+        <h2>{german ? 'Einwilligung widerrufen' : 'Withdraw consent'}</h2>
+        <p>{german
+          ? 'Wenn eine Verarbeitung auf Ihrer Einwilligung beruht, können Sie diese jederzeit mit Wirkung für die Zukunft widerrufen.'
+          : 'Where processing is based on your consent, you may withdraw that consent at any time with effect for the future.'}</p>
+      </section>
+      <section>
+        <h2>{german ? 'Beschwerderecht' : 'Right to complain'}</h2>
+        <p>{german
+          ? 'Sie können sich bei einer Datenschutzaufsichtsbehörde beschweren. Welche Behörde zuständig ist, richtet sich nach Ihrem Wohnort, Arbeitsort oder dem Ort des mutmaßlichen Verstoßes.'
+          : 'You may lodge a complaint with a data protection supervisory authority. The relevant authority depends on where you live, work or where the alleged infringement occurred.'}</p>
+      </section>
+      <section>
+        <h2>{german ? 'So erreichen Sie uns' : 'How to contact us'}</h2>
+        <p>YUAN BO GmbH<br />Felderstraße 91<br />51371 Leverkusen, Germany</p>
+        <p>{german ? 'Telefon' : 'Phone'}: <a href="tel:+4917661377920">+49 176 6137 7920</a></p>
+      </section>
+    </>
+  )}
+</article>

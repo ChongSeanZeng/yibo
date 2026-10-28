@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../../components/BaseLayout.astro';
+import ContactPage from '../../components/ContactPage.astro';
+---
+
+<BaseLayout
+  locale="de"
+  active="contact"
+  title="Kontakt"
+  description="Kontaktieren Sie YUAN BO GmbH in Leverkusen zu unseren Produkten oder einer möglichen Zusammenarbeit."
+>
+  <section class="page-hero content-width">
+    <p class="eyebrow"><span class="eyebrow-line"></span> Lassen Sie uns sprechen</p>
+    <div class="page-hero-grid">
+      <h1>Jede gute Partnerschaft<br /><span>beginnt irgendwo.</span></h1>
+      <div class="page-hero-aside">
+        <p>Erzählen Sie uns, wonach Sie suchen. Wir freuen uns auf Ihre Nachricht.</p>
+        <span class="page-index">YUAN BO GmbH · Deutschland</span>
+      </div>
+    </div>
+    <div class="page-hero-rule"></div>
+  </section>
+  <ContactPage locale="de" />
+</BaseLayout>

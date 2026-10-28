@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://www.ybgmbh.com/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ybgmbh.com/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.ybgmbh.com/de"/>
+  </url>
+  <url>
+    <loc>https://www.ybgmbh.com/products</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ybgmbh.com/products"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.ybgmbh.com/de/products"/>
+  </url>
+  <url>
+    <loc>https://www.ybgmbh.com/about-us</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ybgmbh.com/about-us"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.ybgmbh.com/de/about-us"/>
+  </url>
+  <url>
+    <loc>https://www.ybgmbh.com/contactus</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ybgmbh.com/contactus"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.ybgmbh.com/de/contactus"/>
+  </url>
+  <url>
+    <loc>https://www.ybgmbh.com/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ybgmbh.com/privacy"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.ybgmbh.com/de/privacy"/>
+  </url>
+  <url>
+    <loc>https://www.ybgmbh.com/protection</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ybgmbh.com/protection"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.ybgmbh.com/de/protection"/>
+  </url>
+  <url>
+    <loc>https://www.ybgmbh.com/imprint</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ybgmbh.com/imprint"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.ybgmbh.com/de/impressum"/>
+  </url>
+</urlset>

@@ -1,0 +1,123 @@
+---
+import BaseLayout from '../../components/BaseLayout.astro';
+import { copy, getRoute } from '../../data/site';
+import { getHomeHero, getProductPhotos } from '../../lib/content';
+
+const text = copy.de;
+const photos = await getProductPhotos();
+const homeHero = await getHomeHero();
+---
+
+<BaseLayout
+  locale="de"
+  active="home"
+  title="Internationaler Handel und Produktbeschaffung"
+  description="YUAN BO GmbH ist ein internationales Handelsunternehmen mit den Schwerpunkten Sport und Fitness, Outdoor und Jagd."
+>
+  <section class="home-hero">
+    {homeHero.videoUrl ? (
+      <video
+        class="hero-video"
+        src={homeHero.videoUrl}
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="auto"
+        poster="/images/outdoor-editorial.webp"
+        aria-hidden="true"
+      />
+    ) : (
+      <img
+        class="hero-image"
+        src="/images/outdoor-editorial.webp"
+        alt="Alpiner See, umgeben von Wald und Bergen"
+        width="2400"
+        height="1600"
+        fetchpriority="high"
+      />
+    )}
+    <div class="hero-copy content-width">
+      <p class="eyebrow"><span class="eyebrow-line"></span> Internationaler Handel · Seit 2021</p>
+      <h1>Global beschaffen.<br /><span>Bewusst handeln.</span></h1>
+      <p class="hero-lede">Wir bringen ausgewählte Produkte mit den Märkten und Menschen zusammen, für die sie gemacht sind.</p>
+      <div class="hero-actions">
+        <a class="button button-primary" href={getRoute('de', 'about')}>YUAN BO entdecken <span aria-hidden="true">↗</span></a>
+        <a class="text-link" href={getRoute('de', 'products')}>Unsere Produkte <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="hero-footnote"><span class="status-dot"></span> In Köln gegründet. In Leverkusen zu Hause.</div>
+    </div>
+    {!homeHero.videoUrl && <span class="hero-image-caption">Alpine Landschaft · Unsplash</span>}
+  </section>
+
+  <section class="intro-section section-space">
+    <div class="content-width intro-grid">
+      <p class="eyebrow"><span class="eyebrow-line"></span> Ein Partner für Produkte</p>
+      <div class="intro-copy">
+        <h2>Mit Neugier gedacht.<br /><span>Mit Vertrauen gemacht.</span></h2>
+        <p>YUAN BO GmbH ist ein internationales Handelsunternehmen, gegründet 2021. Von Leverkusen aus arbeiten wir in den Bereichen Sport und Fitness, Outdoor und Jagd.</p>
+        <a class="text-link" href={getRoute('de', 'about')}>Lernen Sie uns kennen <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="intro-note">
+        <span class="note-number">01 / 03</span>
+        <p>Wir bringen Produktideen und Marktbedürfnisse näher zusammen.</p>
+        <span class="note-mark" aria-hidden="true">YB.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="expertise-section section-space">
+    <div class="content-width">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-line"></span> Unsere Schwerpunkte</p>
+          <h2>Unsere <span>Kompetenzbereiche</span></h2>
+        </div>
+        <p class="section-aside">Fokussierte Kategorien.<br />Ein durchdachter Ansatz.</p>
+      </div>
+      <div class="expertise-grid">
+        {text.categories.map((category) => (
+          <article class="expertise-card">
+            {photos.find((photo) => photo.category?.slug === category.slug) && (
+              <img
+                class="expertise-image"
+                src={photos.find((photo) => photo.category?.slug === category.slug)?.imageUrl}
+                alt=""
+                loading="lazy"
+              />
+            )}
+            <div class="expertise-card-copy">
+              <span class="expertise-number">{category.number}</span>
+              <h3>{category.title}</h3>
+              <p>{category.description}</p>
+            </div>
+            <a href={`${getRoute('de', 'products')}#${category.slug}`} aria-label={`${category.title} entdecken`}>Produkte entdecken <span aria-hidden="true">↗</span></a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="image-band-section">
+    <div class="content-width image-band">
+      {photos.slice(1, 4).map((photo, index) => (
+        <figure class={`band-photo band-photo-${index + 1}`}>
+          <img src={photo.imageUrl} alt="Produkteinblick" width={photo.width} height={photo.height} loading="lazy" />
+        </figure>
+      ))}
+      <div class="image-band-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> Ausgewählte Produkte</p>
+        <h2>Für das<br /><span>Besondere im Alltag.</span></h2>
+        <a class="button button-outline" href={getRoute('de', 'products')}>Zur Bildergalerie <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact-strip section-space">
+    <div class="content-width contact-strip-inner">
+      <p class="eyebrow"><span class="eyebrow-line"></span> Wir kommen ins Gespräch</p>
+      <h2>Gutes Geschäft beginnt<br />mit einem <span>guten Gespräch.</span></h2>
+      <a class="button button-light" href={getRoute('de', 'contact')}>{text.cta} <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+</BaseLayout>
